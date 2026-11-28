@@ -88,7 +88,11 @@ class ReaderSettingsPanel extends StatelessWidget {
         ),
         child: ConstrainedBox(
           constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height - 90,
+            maxHeight: (MediaQuery.sizeOf(context).height -
+                    MediaQuery.paddingOf(context).top -
+                    MediaQuery.paddingOf(context).bottom -
+                    184)
+                .clamp(160.0, 620.0),
           ),
           child: SingleChildScrollView(
             child: Column(
